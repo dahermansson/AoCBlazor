@@ -22,9 +22,7 @@ public class Day10: IDay
 
             for(var k = 0; k < indexes.Length/2; k++)
             {
-                var t = list[indexes[k]];
-                list[indexes[k]] = list[revIndexes[k]];
-                list[revIndexes[k]] = t;
+                (list[revIndexes[k]], list[indexes[k]]) = (list[indexes[k]], list[revIndexes[k]]);
             }
             position = (position + length + skipsize) % list.Length;
         }
@@ -47,9 +45,7 @@ public class Day10: IDay
 
                 for(var k = 0; k < indexes.Length/2; k++)
                 {
-                    var t = list[indexes[k]];
-                    list[indexes[k]] = list[revIndexes[k]];
-                    list[revIndexes[k]] = t;
+                    (list[revIndexes[k]], list[indexes[k]]) = (list[indexes[k]], list[revIndexes[k]]);
                 }
                 position = (position + length + skipsize) % list.Length;
                 skipsize++;
