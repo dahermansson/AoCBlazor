@@ -9,7 +9,7 @@ public class Day03: IDay
     public string Output => throw new NotImplementedException();
 
     private string Input {get; set;}
-    private record Tree(int id, int Row, int Col);
+    private record Tree(int Id, int Row, int Col);
 
     public int Star1()
     {
@@ -61,7 +61,7 @@ public class Day03: IDay
 
             var uniqueSquares = validSquaresToTree.Select(s =>
             {
-                var id = string.Join(',', s.Select(t => t.id).OrderBy(t => t));
+                var id = string.Join(',', s.Select(t => t.Id).OrderBy(t => t));
                 return (id, copy: foundSquares.Contains(id));
             }).ToList();
 
